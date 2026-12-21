@@ -3,206 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anna Clara Santos Cavalcante — Dev & Tech</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Anna Clara Santos Cavalcante · Dev Backend Java</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#111410;
-  --bg2:#171b14;
-  --bg3:#1e2419;
-  --card:#1c2118;
-  --border:rgba(255,255,255,0.07);
-  --border2:rgba(142,175,100,0.25);
-  --text:#ede8df;
-  --muted:#7a8a72;
-  --offwhite:#f0ece4;
-  --accent:#6b8f47;
-  --accent2:#8aaf5a;
-  --moss:#4e6e34;
-  --glow:rgba(107,143,71,0.15);
+  --bg:#f4f2ee;
+  --bg2:#ffffff;
+  --bg3:#f7edf0;
+  --card:#ffffff;
+  --border:#e4e2dd;
+  --border2:#8a1f38;
+  --text:#2b2f33;
+  --muted:#5e6668;
+  --offwhite:#1b1f23;
+  --heading:#1b1f23;
+  --accent:#8a1f38;
+  --accent2:#8a1f38;
+  --accentdark:#5e1326;
+  --moss:#5e1326;
+  --glow:rgba(138,31,56,0.10);
+  --mono:'Inter',sans-serif;
+  --sans:'Inter',sans-serif;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;cursor:none}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;cursor:auto;-webkit-font-smoothing:antialiased}
 
-/* ── CURSOR ── */
-#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s,opacity 0.2s;mix-blend-mode:screen}
-#cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(107,143,71,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.12s ease,top 0.12s ease,width 0.25s,height 0.25s}
-body:hover #cursor{opacity:1}
+/* custom cursor disabled for the clean LinkedIn look */
+#cursor,#cursor-ring{display:none!important}
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(17,20,16,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--offwhite);text-decoration:none;letter-spacing:0.04em;font-style:italic}
-.nav-logo span{color:var(--accent);font-style:normal}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
-.nav-links a:hover{color:var(--accent2)}
-.nav-badge{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent2);border:1px solid var(--border2);padding:0.3rem 0.9rem;border-radius:99px;letter-spacing:0.07em;animation:badge-pulse 2.5s ease-in-out infinite}
-@keyframes badge-pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(107,143,71,0)}50%{opacity:0.7;box-shadow:0 0 0 4px rgba(107,143,71,0.08)}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0.9rem 3rem;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--sans);font-size:1.1rem;color:var(--heading);text-decoration:none;letter-spacing:-0.01em;font-weight:700}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.9rem;list-style:none}
+.nav-links a{font-family:var(--sans);font-size:0.78rem;color:var(--muted);text-decoration:none;letter-spacing:0.01em;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-badge{font-family:var(--sans);font-size:0.68rem;color:var(--accent);background:rgba(138,31,56,0.08);border:1px solid rgba(138,31,56,0.25);padding:0.32rem 0.85rem;border-radius:99px;letter-spacing:0.01em;font-weight:500}
 
-/* ── HERO ── */
-#hero{min-height:100vh;display:grid;grid-template-columns:1.15fr 0.85fr;align-items:center;padding:0 3rem;padding-top:5rem;gap:5rem;position:relative;overflow:hidden}
-
-.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(107,143,71,0.07) 0%,transparent 70%);top:50%;right:-100px;transform:translateY(-50%);pointer-events:none}
-
-.hero-tag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent2);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem;opacity:0;animation:fade-up 0.8s 0.2s forwards}
-.hero-tag::before{content:'';width:28px;height:1px;background:var(--accent2)}
-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5.5vw,5.2rem);line-height:1.04;letter-spacing:-0.01em;color:var(--offwhite);margin-bottom:0.3rem;opacity:0;animation:fade-up 0.8s 0.35s forwards}
-h1 em{font-style:italic;color:var(--accent2)}
-.hero-role{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.07em;margin-bottom:1.5rem;margin-top:0.5rem;opacity:0;animation:fade-up 0.8s 0.5s forwards}
-.hero-desc{font-size:0.975rem;color:rgba(240,236,228,0.6);max-width:500px;line-height:1.9;margin-bottom:2.25rem;opacity:0;animation:fade-up 0.8s 0.65s forwards}
-.hero-desc strong{color:var(--offwhite);font-weight:500}
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1.15fr 0.85fr;align-items:center;padding:0 3rem;padding-top:5rem;gap:5rem;position:relative;overflow:hidden;background:#ffffff}
+.hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(138,31,56,0.08) 0%,transparent 70%);top:50%;right:-120px;transform:translateY(-50%);pointer-events:none}
+.hero-tag{font-family:var(--sans);font-size:0.78rem;color:var(--accent);letter-spacing:0.02em;font-weight:600;margin-bottom:1.1rem;display:flex;align-items:center;gap:0.7rem;opacity:0;animation:fade-up 0.8s 0.2s forwards}
+.hero-tag::before{content:'';width:26px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-family:var(--sans);font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.08;letter-spacing:-0.02em;color:var(--heading);margin-bottom:0.4rem;font-weight:700;opacity:0;animation:fade-up 0.8s 0.35s forwards}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-role{font-family:var(--sans);font-size:0.82rem;color:var(--muted);letter-spacing:0;margin-bottom:1.4rem;margin-top:0.4rem;font-weight:500;opacity:0;animation:fade-up 0.8s 0.5s forwards}
+.hero-desc{font-size:1rem;color:#44474b;max-width:520px;line-height:1.8;margin-bottom:2.1rem;opacity:0;animation:fade-up 0.8s 0.65s forwards}
+.hero-desc strong{color:var(--heading);font-weight:600}
 .hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap;opacity:0;animation:fade-up 0.8s 0.8s forwards}
+.btn-p{background:var(--accent);color:#fff;border:none;padding:0.75rem 1.7rem;border-radius:99px;font-family:var(--sans);font-size:0.85rem;letter-spacing:0;cursor:pointer;text-decoration:none;transition:all 0.2s;font-weight:600}
+.btn-p:hover{background:var(--accentdark);box-shadow:0 6px 18px rgba(138,31,56,0.3);transform:translateY(-1px)}
+.btn-g{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:0.75rem 1.7rem;border-radius:99px;font-family:var(--sans);font-size:0.85rem;letter-spacing:0;cursor:pointer;text-decoration:none;transition:all 0.2s;font-weight:600}
+.btn-g:hover{background:rgba(138,31,56,0.08)}
 
-.btn-p{background:var(--accent);color:var(--offwhite);border:none;padding:0.8rem 1.8rem;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;cursor:none;text-decoration:none;transition:all 0.25s;font-weight:500}
-.btn-p:hover{background:var(--accent2);box-shadow:0 8px 28px rgba(107,143,71,0.3);transform:translateY(-2px)}
-.btn-g{background:transparent;color:var(--muted);border:1px solid var(--border);padding:0.8rem 1.8rem;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;cursor:none;text-decoration:none;transition:all 0.25s}
-.btn-g:hover{border-color:var(--border2);color:var(--accent2)}
+/* FOTO (circular, LinkedIn-style) */
+.hero-right{display:flex;flex-direction:column;align-items:center;gap:1.4rem;opacity:0;animation:fade-up 0.9s 0.4s forwards}
+.photo-outer{position:relative;width:280px;height:280px}
+.photo-ring-1{position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(138,31,56,0.18)}
+.photo-ring-2{display:none}
+.photo-frame{width:280px;height:280px;border-radius:50%;overflow:hidden;border:4px solid #fff;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.12),0 0 0 1px var(--border)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo-frame::after{content:none}
+@keyframes rotate-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 
-/* FOTO */
-.hero-right{display:flex;flex-direction:column;align-items:center;gap:1.5rem;opacity:0;animation:fade-up 0.9s 0.4s forwards}
-.photo-outer{position:relative;width:270px;height:310px}
-.photo-ring-1{position:absolute;inset:-14px;border-radius:50% 50% 48% 52% / 58% 58% 42% 42%;border:1px solid rgba(107,143,71,0.18);animation:rotate-slow 12s linear infinite}
-.photo-ring-2{position:absolute;inset:-26px;border-radius:50% 50% 48% 52% / 58% 58% 42% 42%;border:1px dashed rgba(107,143,71,0.09);animation:rotate-slow 20s linear infinite reverse}
-.photo-frame{width:270px;height:310px;border-radius:50% 50% 48% 52% / 58% 58% 42% 42%;overflow:hidden;border:2px solid rgba(107,143,71,0.3);position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(107,143,71,0.1)}
-.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(0.95) saturate(0.9)}
-.photo-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(17,20,16,0.4) 100%);pointer-events:none}
-@keyframes rotate-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;width:270px}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.7rem 1rem}
-.stat-card-label{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.2rem}
-.stat-card-val{font-size:0.8rem;color:var(--offwhite);font-weight:500;line-height:1.3}
-.stat-card-val span{color:var(--accent2)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;width:280px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.75rem 1rem;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.stat-card-label{font-family:var(--sans);font-size:0.62rem;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;font-weight:600;margin-bottom:0.25rem}
+.stat-card-val{font-size:0.82rem;color:var(--heading);font-weight:600;line-height:1.3}
+.stat-card-val span{color:var(--accent);font-weight:500}
 
 @keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-/* ── SECTIONS ── */
-section{padding:5.5rem 3rem;border-top:1px solid var(--border)}
-.sec-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:3.5rem}
-.sec-num{font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:var(--accent);letter-spacing:0.14em}
-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.1;color:var(--offwhite)}
-h2 em{font-style:italic;color:var(--accent2)}
+/* SECTIONS */
+section{padding:5rem 3rem;border-top:1px solid var(--border)}
+.sec-header{display:flex;align-items:baseline;gap:0.9rem;margin-bottom:3rem}
+.sec-num{font-family:var(--sans);font-size:0.72rem;color:var(--accent);letter-spacing:0.05em;font-weight:700}
+h2{font-family:var(--sans);font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;color:var(--heading);font-weight:700;letter-spacing:-0.01em}
+h2 em{font-style:normal;color:var(--accent)}
 
-/* ── SOBRE ── */
-.sobre-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:5rem;align-items:start}
-.sobre-text p{font-size:0.975rem;color:rgba(240,236,228,0.62);line-height:1.9;margin-bottom:1.1rem}
-.sobre-text p strong{color:var(--offwhite);font-weight:500}
-.tags-row{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.75rem}
-.tag{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent2);background:rgba(107,143,71,0.08);border:1px solid rgba(107,143,71,0.2);padding:0.28rem 0.8rem;border-radius:99px;letter-spacing:0.06em;transition:all 0.2s;cursor:none}
-.tag:hover{background:rgba(107,143,71,0.18);border-color:var(--border2)}
+/* SOBRE */
+.sobre-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;align-items:start}
+.sobre-text p{font-size:1rem;color:#44474b;line-height:1.8;margin-bottom:1.05rem}
+.sobre-text p strong{color:var(--heading);font-weight:600}
+.tags-row{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.6rem}
+.tag{font-family:var(--sans);font-size:0.72rem;color:var(--accent);background:rgba(138,31,56,0.08);border:1px solid rgba(138,31,56,0.2);padding:0.3rem 0.8rem;border-radius:99px;letter-spacing:0;font-weight:500;transition:all 0.2s;cursor:default}
+.tag:hover{background:rgba(138,31,56,0.15)}
 
-.sobre-sidebar{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card)}
-.info-row{padding:0.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:0.18rem;transition:background 0.2s}
+.sobre-sidebar{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.info-row{padding:0.85rem 1.2rem;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:0.2rem;transition:background 0.2s}
 .info-row:last-child{border-bottom:none}
 .info-row:hover{background:var(--bg3)}
-.info-lbl{font-family:'JetBrains Mono',monospace;font-size:0.56rem;color:var(--muted);letter-spacing:0.13em;text-transform:uppercase}
-.info-val{font-size:0.85rem;color:var(--offwhite);font-weight:500}
-.info-val a{color:var(--accent2);text-decoration:none}
+.info-lbl{font-family:var(--sans);font-size:0.64rem;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;font-weight:600}
+.info-val{font-size:0.88rem;color:var(--heading);font-weight:500}
+.info-val a{color:var(--accent);text-decoration:none;font-weight:600}
+.info-val a:hover{text-decoration:underline}
 
-/* ── SKILLS ── */
+/* SKILLS */
 #habilidades{background:var(--bg2)}
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:0.7rem}
-.sk-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:all 0.25s;position:relative;overflow:hidden}
-.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--moss),var(--accent2));opacity:0;transition:opacity 0.25s}
-.sk-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,0.35)}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.4rem;transition:all 0.22s;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:0;transition:opacity 0.22s}
+.sk-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,0.1)}
 .sk-card:hover::before{opacity:1}
 .sk-icon{font-size:1.4rem;margin-bottom:0.6rem;display:block}
-.sk-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--offwhite);margin-bottom:0.3rem;font-weight:600}
-.sk-desc{font-size:0.75rem;color:var(--muted);line-height:1.7;margin-bottom:0.8rem}
-.sk-lvl{font-family:'JetBrains Mono',monospace;font-size:0.57rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.22rem 0.65rem;border-radius:99px;display:inline-block}
-.lvl-g{color:var(--accent2);background:rgba(107,143,71,0.1);border:1px solid rgba(107,143,71,0.2)}
-.lvl-e{color:#b0a060;background:rgba(176,160,96,0.1);border:1px solid rgba(176,160,96,0.2)}
-.lvl-a{color:#7090a0;background:rgba(112,144,160,0.1);border:1px solid rgba(112,144,160,0.2)}
+.sk-name{font-family:var(--sans);font-size:1rem;color:var(--heading);margin-bottom:0.35rem;font-weight:600}
+.sk-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.85rem}
+.sk-lvl{font-family:var(--sans);font-size:0.68rem;letter-spacing:0.01em;font-weight:600;padding:0.24rem 0.7rem;border-radius:99px;display:inline-block}
+.lvl-g{color:#8a1f38;background:rgba(138,31,56,0.1);border:1px solid rgba(138,31,56,0.22)}
+.lvl-e{color:#915907;background:rgba(177,122,20,0.1);border:1px solid rgba(177,122,20,0.22)}
+.lvl-a{color:#50575c;background:rgba(80,87,92,0.08);border:1px solid rgba(80,87,92,0.2)}
 
-.tools-strip{margin-top:1.75rem;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem}
-.tools-lbl{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.13em;text-transform:uppercase;margin-bottom:1rem}
+.tools-strip{margin-top:1.6rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.tools-lbl{font-family:var(--sans);font-size:0.66rem;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
 .tools-list{display:flex;flex-wrap:wrap;gap:0.45rem}
-.tool{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);background:var(--bg3);border:1px solid var(--border);padding:0.28rem 0.75rem;border-radius:99px;transition:all 0.2s}
-.tool:hover{color:var(--accent2);border-color:var(--border2)}
+.tool{font-family:var(--sans);font-size:0.76rem;color:var(--text);background:var(--bg);border:1px solid var(--border);padding:0.3rem 0.8rem;border-radius:99px;font-weight:500;transition:all 0.2s}
+.tool:hover{color:var(--accent);border-color:var(--border2);background:var(--bg3)}
 
-/* ── EXP ── */
-.exp-list{display:flex;flex-direction:column;gap:1rem}
-.exp-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem 1.75rem 1.75rem 2rem;position:relative;overflow:hidden;transition:all 0.25s}
-.exp-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--moss),var(--accent2));border-radius:3px 0 0 3px}
-.exp-item:hover{border-color:var(--border2);box-shadow:0 10px 32px rgba(0,0,0,0.3);transform:translateX(4px)}
-.exp-meta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.35rem;flex-wrap:wrap;gap:0.5rem}
-.exp-role{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--offwhite);font-weight:600}
-.exp-period{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent2);background:rgba(107,143,71,0.1);border:1px solid rgba(107,143,71,0.2);padding:0.2rem 0.65rem;border-radius:99px;letter-spacing:0.06em}
-.exp-co{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.04em}
+/* EXP */
+.exp-list{display:flex;flex-direction:column;gap:0.9rem}
+.exp-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.6rem 1.7rem 1.6rem 1.9rem;position:relative;overflow:hidden;transition:all 0.22s;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.exp-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);border-radius:4px 0 0 4px}
+.exp-item:hover{border-color:var(--border2);box-shadow:0 8px 24px rgba(0,0,0,0.1);transform:translateX(3px)}
+.exp-meta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.3rem;flex-wrap:wrap;gap:0.5rem}
+.exp-role{font-family:var(--sans);font-size:1.15rem;color:var(--heading);font-weight:600}
+.exp-period{font-family:var(--sans);font-size:0.72rem;color:var(--accent);background:rgba(138,31,56,0.1);border:1px solid rgba(138,31,56,0.22);padding:0.22rem 0.7rem;border-radius:99px;letter-spacing:0;font-weight:600}
+.exp-co{font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin-bottom:0.95rem;font-weight:500}
 .exp-ul{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
-.exp-ul li{font-size:0.85rem;color:rgba(240,236,228,0.6);padding-left:1.1rem;position:relative;line-height:1.65}
-.exp-ul li::before{content:'◆';position:absolute;left:0;color:var(--accent);font-size:0.4rem;top:0.45rem}
+.exp-ul li{font-size:0.9rem;color:#44474b;padding-left:1.15rem;position:relative;line-height:1.6}
+.exp-ul li::before{content:'';position:absolute;left:0;top:0.6rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
-/* ── FORMAÇÃO ── */
+/* FORMAÇÃO */
 #formacao{background:var(--bg2)}
 .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-bottom:1.5rem}
-.edu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;display:flex;flex-direction:column;gap:0.4rem;transition:all 0.25s}
-.edu-card:hover{border-color:var(--border2);box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.6rem;display:flex;flex-direction:column;gap:0.4rem;transition:all 0.22s;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.edu-card:hover{border-color:var(--border2);box-shadow:0 8px 22px rgba(0,0,0,0.1)}
 .edu-icon{font-size:1.6rem;margin-bottom:0.2rem}
-.edu-deg{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--offwhite);font-weight:600}
-.edu-inst{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.04em}
-.edu-per{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent2);margin-top:0.2rem}
+.edu-deg{font-family:var(--sans);font-size:1.1rem;color:var(--heading);font-weight:600;line-height:1.3}
+.edu-inst{font-family:var(--sans);font-size:0.8rem;color:var(--muted);font-weight:500}
+.edu-per{font-family:var(--sans);font-size:0.75rem;color:var(--accent);margin-top:0.2rem;font-weight:600}
 .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.6rem}
-.cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;transition:all 0.2s}
-.cert-card:hover{border-color:var(--border2)}
-.cert-name{font-size:0.83rem;font-weight:500;color:var(--offwhite);margin-bottom:0.22rem}
-.cert-info{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.06em}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;transition:all 0.2s;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.cert-card:hover{border-color:var(--border2);box-shadow:0 6px 16px rgba(0,0,0,0.08)}
+.cert-name{font-size:0.88rem;font-weight:600;color:var(--heading);margin-bottom:0.25rem;line-height:1.35}
+.cert-info{font-family:var(--sans);font-size:0.72rem;color:var(--muted);font-weight:500}
 
-/* ── CONTATO ── */
-
-.contact-intro{font-size:0.975rem;color:rgba(240,236,228,0.6);line-height:1.9;margin-bottom:2rem}
-.clinks{display:flex;flex-direction:column;gap:0.5rem}
-.clink{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.9rem 1.2rem;text-decoration:none;display:flex;justify-content:space-between;align-items:center;transition:all 0.2s}
-.clink:hover{border-color:var(--border2);background:var(--bg3);transform:translateX(4px)}
-.clink-l{display:flex;flex-direction:column;gap:0.15rem}
-.clink-type{font-family:'JetBrains Mono',monospace;font-size:0.56rem;color:var(--muted);letter-spacing:0.13em;text-transform:uppercase}
-.clink-val{font-size:0.85rem;color:var(--offwhite);font-weight:500}
-.clink-arr{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent2);opacity:0;transform:translateX(-5px);transition:all 0.2s}
-.clink:hover .clink-arr{opacity:1;transform:translateX(0)}
-.loc-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;display:flex;flex-direction:column;gap:1rem}
-.loc-lbl{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.13em;text-transform:uppercase}
-.loc-val{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--offwhite);line-height:1.2}
-.status-badge{display:inline-flex;align-items:center;gap:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent2);background:rgba(107,143,71,0.1);border:1px solid rgba(107,143,71,0.2);padding:0.38rem 0.9rem;border-radius:99px;letter-spacing:0.06em;width:fit-content}
-.sdot{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:sdot 1.8s ease-in-out infinite}
-@keyframes sdot{0%,100%{opacity:1}50%{opacity:0.2}}
-
-
-/* ── CONTACT CARDS ── */
+/* CONTATO */
+.contact-intro{font-size:1rem;color:#44474b;line-height:1.8;margin-bottom:2rem}
 .clinks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.7rem;max-width:900px;margin:0 auto}
-.clink-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1rem;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:0.4rem;transition:all 0.25s}
-.clink-card:hover{border-color:var(--border2);background:var(--bg3);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.clink-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1rem;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:0.4rem;transition:all 0.22s;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.clink-card:hover{border-color:var(--border2);background:var(--bg3);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,0.1)}
 .clink-icon{font-size:1.4rem;margin-bottom:0.25rem}
-.clink-type{font-family:var(--mono);font-size:0.58rem;color:var(--accent2);letter-spacing:0.13em;text-transform:uppercase}
-.clink-val{font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.4}
+.clink-type{font-family:var(--sans);font-size:0.68rem;color:var(--accent);letter-spacing:0.03em;text-transform:uppercase;font-weight:600}
+.clink-val{font-size:0.8rem;color:var(--muted);text-align:center;line-height:1.4;font-weight:500}
 @media(max-width:700px){.clinks-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.clinks-grid{grid-template-columns:1fr}}
 
-/* ── FOOTER ── */
-footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;justify-content:space-between;align-items:center;background:var(--bg2)}
-.foot-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--offwhite);font-style:italic}
-.foot-copy{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.08em}
+.status-badge{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--sans);font-size:0.72rem;color:var(--accent);background:rgba(138,31,56,0.1);border:1px solid rgba(138,31,56,0.22);padding:0.4rem 0.95rem;border-radius:99px;letter-spacing:0;font-weight:600;width:fit-content}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:sdot 1.8s ease-in-out infinite}
+@keyframes sdot{0%,100%{opacity:1}50%{opacity:0.25}}
 
-/* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.75s ease,transform 0.75s ease}
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.6rem 3rem;display:flex;justify-content:space-between;align-items:center;background:var(--bg2)}
+.foot-name{font-family:var(--sans);font-size:0.95rem;color:var(--heading);font-weight:600}
+.foot-copy{font-family:var(--sans);font-size:0.72rem;color:var(--muted);font-weight:500}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
-/* ── RESPONSIVE ── */
+/* RESPONSIVE */
 @media(max-width:900px){
-  nav{padding:1rem 1.5rem}
+  nav{padding:0.9rem 1.5rem}
   .nav-links{display:none}
   #hero{grid-template-columns:1fr;padding:1.5rem;padding-top:6rem;gap:2.5rem}
-  .hero-bg-line{display:none}
   .hero-right{order:-1;padding-top:1rem}
-  .photo-frame,.photo-outer{width:200px;height:230px}
-  .hero-stats{width:200px}
-  section{padding:4rem 1.5rem}
-  .sobre-grid,.contact-grid,.edu-grid{grid-template-columns:1fr;gap:2rem}
-  h1{font-size:2.8rem}
+  .photo-frame,.photo-outer{width:210px;height:210px}
+  .hero-stats{width:210px}
+  section{padding:3.5rem 1.5rem}
+  .sobre-grid,.edu-grid{grid-template-columns:1fr;gap:2rem}
+  h1{font-size:2.5rem}
   footer{padding:1.25rem 1.5rem;flex-direction:column;gap:0.5rem;text-align:center}
-  body{cursor:auto}
-  #cursor,#cursor-ring{display:none}
 }
+
 </style>
 </head>
 <body>
@@ -228,12 +212,12 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
   <div class="hero-glow"></div>
 
   <div>
-    <div class="hero-tag">Full-Stack Dev · Automações & APIs · Brasília, DF</div>
+    <div class="hero-tag">Backend Java · Spring Boot · Brasília, DF</div>
     <h1>Anna Clara <em>Santos Cavalcante</em></h1>
-    <p class="hero-role">// Ciência da Computação · UniCEUB · Python · JavaScript · React</p>
+    <p class="hero-role">// Análise e Desenvolvimento de Sistemas · UniCEUB · Java · Spring Boot · APIs REST</p>
     <p class="hero-desc">
-      Estudante de <strong>Ciência da Computação</strong> com perfil resolutivo e experiência em suporte técnico e administração pública.
-      Foco em <strong>desenvolvimento web</strong> e automação de processos com base sólida em fundamentos da web, versionamento e boas práticas.
+      Desenvolvedora <strong>Backend Java</strong> em formação, com experiência profissional em TI e atuação atual como Analista de Suporte.
+      Direciono minha carreira para o ecossistema <strong>Java e Spring Boot</strong>, construindo aplicações organizadas, escaláveis e orientadas a boas práticas.
     </p>
     <div class="hero-btns">
       <a href="#contato" class="btn-p">✉ Fale comigo</a>
@@ -250,10 +234,10 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
       </div>
     </div>
     <div class="hero-stats">
-      <div class="stat-card"><div class="stat-card-label">Posição</div><div class="stat-card-val">Suporte Jr<br><span>Positivo S+</span></div></div>
-      <div class="stat-card"><div class="stat-card-label">Formação</div><div class="stat-card-val">Ciência da<br>Computação</div></div>
-      <div class="stat-card"><div class="stat-card-label">Stack</div><div class="stat-card-val">Python · JS<br><span>React · SQL</span></div></div>
-      <div class="stat-card"><div class="stat-card-label">Foco</div><div class="stat-card-val">Web Dev<br><span>Automações</span></div></div>
+      <div class="stat-card"><div class="stat-card-label">Posição</div><div class="stat-card-val">Analista de<br><span>Suporte · Positivo S+</span></div></div>
+      <div class="stat-card"><div class="stat-card-label">Formação</div><div class="stat-card-val">Análise e Desenv.<br>de Sistemas</div></div>
+      <div class="stat-card"><div class="stat-card-label">Stack</div><div class="stat-card-val">Java · Spring<br><span>SQL · Docker</span></div></div>
+      <div class="stat-card"><div class="stat-card-label">Foco</div><div class="stat-card-val">Backend<br><span>Java</span></div></div>
     </div>
   </div>
 </section>
@@ -263,21 +247,22 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
   <div class="sec-header"><span class="sec-num">01 ·</span><h2>Quem sou & o que <em>construo</em></h2></div>
   <div class="sobre-grid reveal">
     <div class="sobre-text">
-      <p>Sou Anna Clara, desenvolvedora em formação com olhar técnico e perfil resolutivo. Curso <strong>Ciência da Computação na UniCEUB EAD</strong> e transformo aprendizado em código — com foco em desenvolvimento web completo, desde o HTML semântico até a infraestrutura que sustenta a aplicação.</p>
-      <p>Tenho base sólida em <strong>fundamentos da web, HTTP/HTTPS, versionamento com Git</strong> e desenvolvimento back-end com <strong>Python</strong>. No front, domino <strong>HTML5, CSS3 e JavaScript ES6+</strong>, com React para interfaces dinâmicas e integração entre front e back via APIs REST.</p>
-      <p>Também exploro o universo de <strong>automações com N8N e Make</strong>, conectando sistemas via webhooks e fluxos inteligentes. Minha passagem pelo <strong>suporte técnico e pelo setor público federal</strong> me deu perspectiva única: entendo o usuário final, penso em impacto real e trabalho com responsabilidade e documentação rigorosa.</p>
+      <p>Sou Anna Clara, <strong>desenvolvedora Backend Java em formação</strong> com perfil resolutivo e experiência profissional em Tecnologia da Informação. Curso <strong>Análise e Desenvolvimento de Sistemas na UniCEUB</strong> e direciono minha carreira para o desenvolvimento back-end, com foco no ecossistema Java e Spring Boot.</p>
+      <p>Trabalho na construção de <strong>aplicações organizadas, escaláveis e orientadas a boas práticas</strong>. Tenho prática com <strong>APIs REST em Spring Boot</strong>, programação orientada a objetos, estruturas de dados e integração entre sistemas, além de bancos relacionais com PostgreSQL, MySQL, JPA e Hibernate.</p>
+      <p>Minha atuação em <strong>suporte técnico</strong> fortalece minha visão sobre ambientes corporativos, análise de problemas e resolução de incidentes, competências que levo para minha evolução como desenvolvedora. Estudo continuamente <strong>arquitetura de software, Clean Code, SOLID e Design Patterns</strong>.</p>
       <div class="tags-row">
-        <span class="tag">Clean Code</span><span class="tag">SOLID</span><span class="tag">Python</span>
-        <span class="tag">JavaScript ES6+</span><span class="tag">React</span><span class="tag">REST APIs</span>
-        <span class="tag">N8N · Make</span><span class="tag">Docker</span><span class="tag">Git/GitHub</span>
-        <span class="tag">SQL</span><span class="tag">Linux</span><span class="tag">LGPD</span>
+        <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Framework</span>
+        <span class="tag">APIs REST</span><span class="tag">POO</span><span class="tag">SQL</span>
+        <span class="tag">PostgreSQL · MySQL</span><span class="tag">JPA · Hibernate</span><span class="tag">Maven</span>
+        <span class="tag">Git/GitHub</span><span class="tag">Docker</span><span class="tag">JUnit · Mockito</span>
+        <span class="tag">Clean Code</span><span class="tag">SOLID</span><span class="tag">Design Patterns</span>
       </div>
     </div>
     <div class="sobre-sidebar">
-      <div class="info-row"><span class="info-lbl">Objetivo</span><span class="info-val">Estágio / Dev Júnior</span></div>
-      <div class="info-row"><span class="info-lbl">Área</span><span class="info-val">Full-stack · Back-end · Automações</span></div>
-      <div class="info-row"><span class="info-lbl">E-mail</span><span class="info-val"><a href="mailto:annaclarasantosxz@gmail.com">annaclarasantosxz@gmail.com</a></span></div>
-      <div class="info-row"><span class="info-lbl">Telefone</span><span class="info-val">(61) 99106-7046</span></div>
+      <div class="info-row"><span class="info-lbl">Objetivo</span><span class="info-val">Dev Backend Java Jr / Estágio</span></div>
+      <div class="info-row"><span class="info-lbl">Área</span><span class="info-val">Desenvolvimento Backend · Java</span></div>
+      <div class="info-row"><span class="info-lbl">E-mail</span><span class="info-val"><a href="mailto:annaclarasantosxz@outlook.pt">annaclarasantosxz@outlook.pt</a></span></div>
+      <div class="info-row"><span class="info-lbl">WhatsApp</span><span class="info-val"><a href="https://w.app/fmv6w7" target="_blank">Falar no WhatsApp →</a></span></div>
       <div class="info-row"><span class="info-lbl">GitHub</span><span class="info-val"><a href="https://github.com/Annna-sys" target="_blank">Annna-sys →</a></span></div>
       <div class="info-row"><span class="info-lbl">LinkedIn</span><span class="info-val"><a href="https://www.linkedin.com/in/anna-clara-santos-cavalcante-446561315" target="_blank">Ver perfil →</a></span></div>
       <div class="info-row"><span class="info-lbl">Disponibilidade</span><span class="info-val">Imediata</span></div>
@@ -290,21 +275,21 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
 <section id="habilidades">
   <div class="sec-header"><span class="sec-num">02 ·</span><h2>Stack & <em>Domínios técnicos</em></h2></div>
   <div class="skills-grid reveal">
-    <div class="sk-card"><span class="sk-icon">🌐</span><div class="sk-name">Fundamentos Web & HTTP</div><div class="sk-desc">HTML5 semântico, CSS3 responsivo, HTTP/HTTPS, métodos de requisição, status codes e arquitetura client-server.</div><span class="sk-lvl lvl-g">Bom domínio</span></div>
+    <div class="sk-card"><span class="sk-icon">☕</span><div class="sk-name">Java & POO</div><div class="sk-desc">Programação orientada a objetos, estruturas de dados, lógica de programação e fundamentos sólidos da linguagem Java.</div><span class="sk-lvl lvl-g">Bom domínio</span></div>
+    <div class="sk-card"><span class="sk-icon">🍃</span><div class="sk-name">Spring Boot & Spring</div><div class="sk-desc">Spring Framework e Spring Boot para construção de aplicações back-end organizadas, injeção de dependências e configuração.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
+    <div class="sk-card"><span class="sk-icon">🔗</span><div class="sk-name">APIs REST</div><div class="sk-desc">Desenvolvimento de APIs RESTful com Spring Boot, mapeamento de endpoints, JSON e integração entre sistemas.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
+    <div class="sk-card"><span class="sk-icon">🗄️</span><div class="sk-name">SQL & Banco de Dados</div><div class="sk-desc">PostgreSQL e MySQL: consultas, modelagem relacional, CRUD, JOINs e fundamentos aplicados a projetos reais.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
+    <div class="sk-card"><span class="sk-icon">🧩</span><div class="sk-name">JPA & Hibernate</div><div class="sk-desc">Mapeamento objeto-relacional, persistência de dados e integração da camada de banco com aplicações Java.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
+    <div class="sk-card"><span class="sk-icon">🧪</span><div class="sk-name">Testes com JUnit & Mockito</div><div class="sk-desc">Testes unitários com JUnit e Mockito, criação de mocks e verificação de comportamento para código confiável.</div><span class="sk-lvl lvl-a">Aprendendo</span></div>
     <div class="sk-card"><span class="sk-icon">🔀</span><div class="sk-name">Git & Versionamento</div><div class="sk-desc">Git/GitHub para controle de versão, branches, pull requests, resolução de conflitos e boas práticas de commits.</div><span class="sk-lvl lvl-g">Bom domínio</span></div>
-    <div class="sk-card"><span class="sk-icon">🐍</span><div class="sk-name">Python — Back-end</div><div class="sk-desc">Scripts, automações e APIs. Manipulação de dados, lógica de negócio, integração com bancos e serviços externos.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
-    <div class="sk-card"><span class="sk-icon">🗄️</span><div class="sk-name">SQL & Banco de Dados</div><div class="sk-desc">PostgreSQL e MySQL — consultas, modelagem relacional, CRUD, JOINs e fundamentos aplicados a projetos reais.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
-    <div class="sk-card"><span class="sk-icon">⚛️</span><div class="sk-name">React</div><div class="sk-desc">Componentes funcionais, hooks, gerenciamento de estado e criação de interfaces modernas e reativas.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
-    <div class="sk-card"><span class="sk-icon">🔗</span><div class="sk-name">Integração Front + Back</div><div class="sk-desc">fetch/axios, consumo de APIs REST, JSON, autenticação e fluxo completo de dados ponta a ponta.</div><span class="sk-lvl lvl-e">Em evolução</span></div>
-    <div class="sk-card"><span class="sk-icon">⚡</span><div class="sk-name">Automações N8N / Make</div><div class="sk-desc">Fluxos no-code/low-code, integração via webhooks, REST e JSON. Metodologias ágeis aplicadas ao processo.</div><span class="sk-lvl lvl-g">Bom domínio</span></div>
-    <div class="sk-card"><span class="sk-icon">🐳</span><div class="sk-name">Docker & CI/CD</div><div class="sk-desc">Contêineres Docker, imagens e volumes. Fundamentos de pipelines CI/CD e deploy de aplicações.</div><span class="sk-lvl lvl-a">Aprendendo</span></div>
-    <div class="sk-card"><span class="sk-icon">✅</span><div class="sk-name">Clean Code & Boas Práticas</div><div class="sk-desc">SOLID, DRY, código limpo, documentação técnica, revisão de código e cultura de desenvolvimento sustentável.</div><span class="sk-lvl lvl-g">Bom domínio</span></div>
+    <div class="sk-card"><span class="sk-icon">🐳</span><div class="sk-name">Docker & Containers</div><div class="sk-desc">Contêineres Docker, imagens e volumes para empacotar e executar aplicações de forma consistente.</div><span class="sk-lvl lvl-a">Aprendendo</span></div>
+    <div class="sk-card"><span class="sk-icon">📐</span><div class="sk-name">Clean Code, SOLID & Patterns</div><div class="sk-desc">Código limpo, princípios SOLID, Design Patterns, arquitetura de software e documentação técnica.</div><span class="sk-lvl lvl-g">Bom domínio</span></div>
   </div>
   <div class="tools-strip reveal">
     <div class="tools-lbl">Ferramentas & Soft Skills</div>
     <div class="tools-list">
-      <span class="tool">VS Code</span><span class="tool">Postman</span><span class="tool">Linux</span>
-      <span class="tool">GitHub</span><span class="tool">SEI!</span><span class="tool">LGPD</span>
+      <span class="tool">VS Code</span><span class="tool">Maven</span><span class="tool">Postman</span>
+      <span class="tool">Git / GitHub</span><span class="tool">Docker</span><span class="tool">Linux</span>
       <span class="tool">💬 Comunicação assertiva</span><span class="tool">🤝 Trabalho em equipe</span>
       <span class="tool">⚡ Proatividade</span><span class="tool">🔍 Atenção aos detalhes</span>
       <span class="tool">📋 Organização</span><span class="tool">🛡️ Resiliência</span>
@@ -318,8 +303,8 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
   <div class="exp-list reveal">
     <div class="exp-item">
       <div class="exp-meta">
-        <div><div class="exp-role">Suporte Jr</div><div class="exp-co">Positivo S+</div></div>
-        <span class="exp-period">Ago/2025 — Presente</span>
+        <div><div class="exp-role">Analista de Suporte</div><div class="exp-co">Positivo S+</div></div>
+        <span class="exp-period">Ago/2025 - Presente</span>
       </div>
       <ul class="exp-ul">
         <li>Atendimento N1 para resolução de incidentes técnicos de usuários internos e externos.</li>
@@ -330,8 +315,8 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
     </div>
     <div class="exp-item">
       <div class="exp-meta">
-        <div><div class="exp-role">Estagiária — TI e Administração</div><div class="exp-co">Ministério das Comunicações</div></div>
-        <span class="exp-period">2023 — 2024</span>
+        <div><div class="exp-role">Estagiária · TI e Administração</div><div class="exp-co">Ministério das Comunicações</div></div>
+        <span class="exp-period">2023 - 2024</span>
       </div>
       <ul class="exp-ul">
         <li>Tramitação de processos administrativos via Sistema Eletrônico de Informações (SEI!).</li>
@@ -347,15 +332,14 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
 <section id="formacao">
   <div class="sec-header"><span class="sec-num">04 ·</span><h2>Educação & <em>Certificações</em></h2></div>
   <div class="edu-grid reveal">
-    <div class="edu-card"><div class="edu-icon">🖥️</div><div class="edu-deg">Bacharelado em Ciência da Computação</div><div class="edu-inst">UniCEUB EAD — Brasília, DF</div><div class="edu-per">Cursando · Previsão de conclusão: 2031</div></div>
-    <div class="edu-card"><div class="edu-icon">🎓</div><div class="edu-deg">Ensino Médio Completo</div><div class="edu-inst">Gisno Asa Norte — Brasília, DF</div><div class="edu-per">Concluído</div></div>
+    <div class="edu-card"><div class="edu-icon">🖥️</div><div class="edu-deg">Tecnólogo em Análise e Desenvolvimento de Sistemas</div><div class="edu-inst">UniCEUB · Brasília, DF</div><div class="edu-per">Cursando · Previsão de conclusão: 2029</div></div>
+    <div class="edu-card"><div class="edu-icon">🎓</div><div class="edu-deg">Ensino Médio Completo</div><div class="edu-inst">Gisno Asa Norte · Brasília, DF</div><div class="edu-per">Concluído</div></div>
   </div>
   <div class="tools-lbl reveal" style="margin-bottom:1rem;font-family:var(--mono);font-size:0.58rem;color:var(--muted);letter-spacing:0.13em;text-transform:uppercase">Cursos & Certificações</div>
   <div class="certs-grid reveal">
-    <div class="cert-card"><div class="cert-name">The Legend of Python — Codédex</div><div class="cert-info">Abr/2025 — Em andamento</div></div>
-    <div class="cert-card"><div class="cert-name">Proteção de Dados no Setor Público — LGPD</div><div class="cert-info">Abr/2024 · 15h</div></div>
+    <div class="cert-card"><div class="cert-name">Proteção de Dados no Setor Público · LGPD</div><div class="cert-info">Abr/2024 · 15h</div></div>
     <div class="cert-card"><div class="cert-name">Gestão do Tempo e Produtividade</div><div class="cert-info">Jun/2023 · 40h</div></div>
-    <div class="cert-card"><div class="cert-name">Sistema Eletrônico de Informações — SEI!</div><div class="cert-info">Jun/2023 · 20h</div></div>
+    <div class="cert-card"><div class="cert-name">Sistema Eletrônico de Informações · SEI!</div><div class="cert-info">Jun/2023 · 20h</div></div>
   </div>
 </section>
 
@@ -366,19 +350,19 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
     <h2 style="font-size:clamp(2.8rem,6vw,5rem);text-align:center">Vamos <em>conversar?</em></h2>
   </div>
   <p class="contact-intro" style="max-width:520px;margin:0 auto 3rem;text-align:center">
-    Aberta a estágios em desenvolvimento, posições júnior e experiências internacionais. Acredito que bom código e boa comunicação caminham juntos — me manda uma mensagem!
+    Aberta a estágios em desenvolvimento, posições júnior e experiências internacionais. Acredito que bom código e boa comunicação caminham juntos, me manda uma mensagem!
   </p>
 
   <div class="clinks-grid reveal">
-    <a href="mailto:annaclarasantosxz@gmail.com" class="clink-card">
+    <a href="mailto:annaclarasantosxz@outlook.pt" class="clink-card">
       <span class="clink-icon">✉️</span>
       <span class="clink-type">E-mail</span>
-      <span class="clink-val">annaclarasantosxz@gmail.com</span>
+      <span class="clink-val">annaclarasantosxz@outlook.pt</span>
     </a>
-    <a href="https://wa.me/5561991067046" target="_blank" class="clink-card">
+    <a href="https://w.app/fmv6w7" target="_blank" class="clink-card">
       <span class="clink-icon">📱</span>
       <span class="clink-type">WhatsApp</span>
-      <span class="clink-val">(61) 99106-7046</span>
+      <span class="clink-val">Falar no WhatsApp</span>
     </a>
     <a href="https://www.linkedin.com/in/anna-clara-santos-cavalcante-446561315" target="_blank" class="clink-card">
       <span class="clink-icon">💼</span>
@@ -394,13 +378,13 @@ footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;just
 
   <div style="margin-top:2rem;display:flex;flex-direction:column;align-items:center;gap:1rem" class="reveal">
     <div class="status-badge"><span class="sdot"></span>Ativamente buscando oportunidades</div>
-    <span style="font-family:var(--mono);font-size:0.62rem;color:var(--muted);letter-spacing:0.1em">📍 Brasília, DF — Brasil</span>
+    <span style="font-family:var(--mono);font-size:0.62rem;color:var(--muted);letter-spacing:0.1em">📍 Brasília, DF, Brasil</span>
   </div>
 </section>
 
 <footer>
   <span class="foot-name">Anna Clara Santos Cavalcante</span>
-  <span class="foot-copy">© 2025 · Portfólio Profissional</span>
+  <span class="foot-copy">© 2026 · Portfólio Profissional</span>
 </footer>
 
 <script>
@@ -431,7 +415,7 @@ document.querySelectorAll('a,button,.tag,.tool,.sk-card,.exp-item,.cert-card,.ed
 
 // ── TOUCH FOLLOWER (mobile)
 const touchDot = document.createElement('div');
-touchDot.style.cssText='position:fixed;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(107,143,71,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.15s ease,top 0.15s ease;display:none';
+touchDot.style.cssText='position:fixed;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(138,31,56,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.15s ease,top 0.15s ease;display:none';
 document.body.appendChild(touchDot);
 document.addEventListener('touchmove',e=>{
   const t=e.touches[0];
